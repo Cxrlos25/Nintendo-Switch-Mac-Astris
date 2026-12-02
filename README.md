@@ -1,5 +1,53 @@
 # GUIA COMPLETA: EJECUTAR JUEGOS DE NINTENDO SWITCH EN MAC CON ASTRIS
 
+## DESCARGA DIRECTA DE ASTRIS DESDE TERMINAL
+
+Requisitos: Mac con Apple Silicon (M1, M2, M3, M4 o posterior) y macOS 15 o posterior.
+
+Copia y pega el siguiente bloque en Terminal. Descargará la última versión disponible de Astris desde el repositorio oficial.
+
+```bash
+DEST="$HOME/Downloads/Astris"
+mkdir -p "$DEST"
+
+RELEASE_JSON="$(curl -fsSL "https://api.github.com/repos/V380-Ori/Astris.Binaries/releases/latest")"
+
+ASSET_INFO="$(printf '%s' "$RELEASE_JSON" | python3 -c 'import json,sys; r=json.load(sys.stdin); a=r.get("assets",[]); x=next((v for v in a if v["name"].lower().endswith(".dmg")),None) or next((v for v in a if v["name"].lower().endswith(".pkg")),None) or next((v for v in a if v["name"].lower().endswith(".zip") and "dsym" not in v["name"].lower() and "symbol" not in v["name"].lower()),None); print((x["name"] + "\n" + x["browser_download_url"]) if x else "")')"
+
+ASSET_NAME="$(printf '%s\n' "$ASSET_INFO" | sed -n '1p')"
+ASSET_URL="$(printf '%s\n' "$ASSET_INFO" | sed -n '2p')"
+
+if [ -z "$ASSET_URL" ]; then
+  echo "No se encontro un instalador compatible en la ultima version."
+  exit 1
+fi
+
+curl -fL "$ASSET_URL" -o "$DEST/$ASSET_NAME"
+
+case "$ASSET_NAME" in
+  *.dmg) open "$DEST/$ASSET_NAME" ;;
+  *.pkg) open "$DEST/$ASSET_NAME" ;;
+  *.zip)
+    ditto -x -k "$DEST/$ASSET_NAME" "$DEST"
+    open "$DEST"
+    ;;
+esac
+```
+
+Si se descarga un archivo DMG, abre la ventana y arrastra Astris a Aplicaciones. Si se descarga un ZIP, abre la carpeta extraída y realiza la instalación indicada por el proyecto.
+
+## DESCARGAR ESTA GUIA DESDE TERMINAL
+
+Para descargar este proyecto en el Escritorio:
+
+```bash
+cd "$HOME/Desktop"
+git clone https://github.com/Cxrlos25/Nintendo-Switch-Mac-Astris.git
+cd Nintendo-Switch-Mac-Astris
+```
+
+
+
 Guia para instalar y configurar Astris en Mac con Apple Silicon.
 Preparada tomando como referencia nuestras pruebas en MacBook Air M4 de 16 GB.
 
