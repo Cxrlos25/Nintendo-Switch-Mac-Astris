@@ -10,7 +10,7 @@ Copia y pega el siguiente bloque en Terminal. Descargará la última versión di
 DEST="$HOME/Downloads/Astris"
 mkdir -p "$DEST"
 
-RELEASE_JSON="$(curl -fsSL "https://api.github.com/repos/V380-Ori/Astris.Binaries/releases/latest")"
+RELEASE_JSON="$(curl -fsSL "https://codeberg.org/api/v1/repos/V380-Ori/Astris.Binaries/releases/latest")"
 
 ASSET_INFO="$(printf '%s' "$RELEASE_JSON" | python3 -c 'import json,sys; r=json.load(sys.stdin); a=r.get("assets",[]); x=next((v for v in a if v["name"].lower().endswith(".dmg")),None) or next((v for v in a if v["name"].lower().endswith(".pkg")),None) or next((v for v in a if v["name"].lower().endswith(".zip") and "dsym" not in v["name"].lower() and "symbol" not in v["name"].lower()),None); print((x["name"] + "\n" + x["browser_download_url"]) if x else "")')"
 
@@ -46,8 +46,6 @@ git clone https://github.com/Cxrlos25/Nintendo-Switch-Mac-Astris.git
 cd Nintendo-Switch-Mac-Astris
 ```
 
-
-
 Guia para instalar y configurar Astris en Mac con Apple Silicon.
 Preparada tomando como referencia nuestras pruebas en MacBook Air M4 de 16 GB.
 
@@ -71,16 +69,6 @@ No es necesario compilar cada juego ni utilizar Hermit o nxnative.
 
 Astris no es un emulador de Nintendo Switch 2.
 
-## 3. DESCARGAR ASTRIS
-
-Repositorio oficial:
-https://github.com/V380-Ori/Astris.Binaries
-
-Descargar la ultima version:
-https://github.com/V380-Ori/Astris.Binaries/releases/latest
-
-Procedimiento:
-
 1. Abre el enlace de las versiones.
 2. Entra en la version mas reciente.
 3. Busca la seccion Assets.
@@ -93,7 +81,7 @@ Procedimiento:
 IMPORTANTE:
 Descarga siempre desde el repositorio oficial.
 
-## 4. PRIMER INICIO
+## 3. PRIMER INICIO
 
 1. Abre Astris desde Aplicaciones.
 2. Espera a que termine la inicializacion.
@@ -103,7 +91,7 @@ Descarga siempre desde el repositorio oficial.
    solamente si verificaste que descargaste Astris del repositorio oficial.
 5. Vuelve a abrir la aplicacion.
 
-## 5. CONFIGURAR LAS CLAVES (PROD.KEYS)
+## 4. CONFIGURAR LAS CLAVES (PROD.KEYS)
 
 Astris necesita las claves compatibles para acceder a los
 archivos cifrados de los juegos.
@@ -130,7 +118,7 @@ No publiques ni compartas tus claves.
 Si tu version ofrece una opcion de instalacion de claves,
 tambien puedes utilizarla.
 
-## 6. INSTALAR EL FIRMWARE
+## 5. INSTALAR EL FIRMWARE
 
 El firmware proporciona componentes del sistema Nintendo Switch
 que pueden necesitar determinados juegos.
@@ -152,7 +140,7 @@ Las claves deben ser compatibles con el firmware.
 
 No descargues firmware ni claves desde repositorios de terceros.
 
-## 7. PREPARAR LOS JUEGOS
+## 6. PREPARAR LOS JUEGOS
 
 Astris admite formatos de juegos de Nintendo Switch como:
 
@@ -181,7 +169,7 @@ Nintendo Switch/
 No mezcles las actualizaciones con los archivos del juego
 sin identificar correctamente cada contenido.
 
-## 8. AGREGAR LOS JUEGOS A ASTRIS
+## 7. AGREGAR LOS JUEGOS A ASTRIS
 
 1. Abre Astris.
 2. Entra en Settings.
@@ -197,7 +185,7 @@ Los juegos compatibles apareceran en la biblioteca.
 Si no aparecen, comprueba que seleccionaste la carpeta correcta
 y que los archivos son validos.
 
-## 9. INSTALAR ACTUALIZACIONES Y DLC
+## 8. INSTALAR ACTUALIZACIONES Y DLC
 
 Las actualizaciones y los DLC son independientes del juego base.
 
@@ -216,7 +204,7 @@ disponible en la version de Astris.
 
 No instales actualizaciones incompatibles con la version base.
 
-## 10. CONFIGURAR LOS MANDOS
+## 9. CONFIGURAR LOS MANDOS
 
 1. Conecta tu mando antes de iniciar el juego.
 2. Abre Astris.
@@ -249,7 +237,7 @@ desde el apartado Input.
 
 La compatibilidad de los mandos depende del juego y de Astris.
 
-## 11. CONFIGURACION GRAFICA
+## 10. CONFIGURACION GRAFICA
 
 Para comenzar:
 
@@ -270,7 +258,7 @@ y evitar modificaciones agresivas.
 
 Los resultados dependen de cada juego.
 
-## 12. EJECUTAR UN JUEGO
+## 11. EJECUTAR UN JUEGO
 
 Una vez configurado Astris:
 
@@ -286,7 +274,7 @@ y compilar shaders.
 
 No cierres el emulador durante ese proceso.
 
-## 13. SOLUCION DE PROBLEMAS
+## 12. SOLUCION DE PROBLEMAS
 
 EL JUEGO NO APARECE:
 
@@ -320,7 +308,7 @@ EL JUEGO SE CIERRA:
 - Revisa los registros de errores.
 - Prueba nuevamente sin modificaciones adicionales.
 
-## 14. RENDIMIENTO EN MACBOOK AIR M4
+## 13. RENDIMIENTO EN MACBOOK AIR M4
 
 Nuestro equipo de referencia:
 
@@ -336,7 +324,7 @@ No todos los juegos alcanzaran 60 FPS.
 
 Se recomienda medir cada juego por separado.
 
-## 15. LEGALIDAD
+## 14. LEGALIDAD
 
 Este proyecto no distribuye juegos ni archivos protegidos.
 
@@ -351,14 +339,3 @@ firmware ni contenido protegido de Nintendo.
 
 Astris es un proyecto independiente y no esta afiliado
 a Nintendo.
-
-## 16. DESCARGAS OFICIALES
-
-Astris:
-https://github.com/V380-Ori/Astris.Binaries
-
-Ultimas versiones:
-https://github.com/V380-Ori/Astris.Binaries/releases/latest
-
-Documentacion de configuracion de la base Ryujinx:
-https://docs.ryujinx.app/guides/setup-guide/
